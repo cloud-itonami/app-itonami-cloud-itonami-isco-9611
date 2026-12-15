@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-9611
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.wastecollectionroutescheduling.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-9611")
+  (:iri-base "https://itonami.cloud/ns/waste-collection-route-scheduling#")
+
+  (class :waste-collection-route-scheduling/CollectionRoute
+    (:extends [:kotoba/Resource])
+    (:implements [:waste-collection-route-scheduling/DomainGovernedArtifact])
+    (:primary-key :waste-collection-route-scheduling/routeId)
+    (:required [:waste-collection-route-scheduling/routeId :waste-collection-route-scheduling/routeCode :waste-collection-route-scheduling/serviceDay :waste-collection-route-scheduling/estimatedDurationMinutes :waste-collection-route-scheduling/totalStops :waste-collection-route-scheduling/isRecyclingRoute :waste-collection-route-scheduling/coverageArea :waste-collection-route-scheduling/governorId :waste-collection-route-scheduling/advisorId])
+    (:invariant "A route may only be approved when the governor policy permits the requested crew size and certification level.")
+    (:meaning "governor-policy"))
+
+  (class :waste-collection-route-scheduling/CollectionCrew
+    (:extends [:kotoba/Resource])
+    (:implements [:waste-collection-route-scheduling/DomainGovernedArtifact])
+    (:primary-key :waste-collection-route-scheduling/crewId)
+    (:required [:waste-collection-route-scheduling/crewId :waste-collection-route-scheduling/crewName :waste-collection-route-scheduling/crewSize :waste-collection-route-scheduling/certificationLevel :waste-collection-route-scheduling/isActive :waste-collection-route-scheduling/lastInspectionDate :waste-collection-route-scheduling/routeId])
+    (:invariant "A crew must have a valid certification level and an inspection within the last 90 days to be assigned to any route.")
+    (:meaning "safety-gate"))
+
+  (class :waste-collection-route-scheduling/CollectionStop
+    (:extends [:kotoba/Resource])
+    (:implements [:waste-collection-route-scheduling/DomainGovernedArtifact])
+    (:primary-key :waste-collection-route-scheduling/stopId)
+    (:required [:waste-collection-route-scheduling/stopId :waste-collection-route-scheduling/stopSequence :waste-collection-route-scheduling/address :waste-collection-route-scheduling/wasteType :waste-collection-route-scheduling/estimatedVolumeLiters :waste-collection-route-scheduling/isSpecialHandling :waste-collection-route-scheduling/routeId])
+    (:invariant "Once an audit ledger entry is sealed (isImmutable = true), no subsequent action may modify or delete it.")
+    (:meaning "audit-ledger"))
+
+  (class :waste-collection-route-scheduling/WasteCollectionGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:waste-collection-route-scheduling/DomainGovernedArtifact])
+    (:primary-key :waste-collection-route-scheduling/governorId)
+    (:required [:waste-collection-route-scheduling/governorId :waste-collection-route-scheduling/governorPolicy :waste-collection-route-scheduling/approvalThreshold :waste-collection-route-scheduling/isEscalationEnabled :waste-collection-route-scheduling/lastPolicyUpdate :waste-collection-route-scheduling/maxConcurrentRoutes :waste-collection-route-scheduling/entryId])
+    (:invariant "Advisor recommendations with confidenceLevel below 0.75 must be escalated to human review before route assignment.")
+    (:meaning "recommendation-threshold"))
+
+  (class :waste-collection-route-scheduling/CollectionAdvisor
+    (:extends [:kotoba/Resource])
+    (:implements [:waste-collection-route-scheduling/DomainGovernedArtifact])
+    (:primary-key :waste-collection-route-scheduling/advisorId)
+    (:required [:waste-collection-route-scheduling/advisorId :waste-collection-route-scheduling/recommendationEngine :waste-collection-route-scheduling/optimizationScore :waste-collection-route-scheduling/lastRecommendationDate :waste-collection-route-scheduling/isAutoApprove :waste-collection-route-scheduling/confidenceLevel])
+    (:invariant "Any route action exceeding the governor approvalThreshold must trigger an escalation interrupt in the actor pipeline.")
+    (:meaning "escalation-boundary"))
+
+  (class :waste-collection-route-scheduling/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:waste-collection-route-scheduling/DomainGovernedArtifact])
+    (:primary-key :waste-collection-route-scheduling/entryId)
+    (:required [:waste-collection-route-scheduling/entryId :waste-collection-route-scheduling/eventType :waste-collection-route-scheduling/eventTimestamp :waste-collection-route-scheduling/actorId :waste-collection-route-scheduling/governorDecision :waste-collection-route-scheduling/isImmutable])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable record of a governance decision or operational event in the waste collection system."))
+
+  (relation :waste-collection-route-scheduling/routeAssignedToCrew
+    (:from :waste-collection-route-scheduling/CollectionRoute)
+    (:to :waste-collection-route-scheduling/CollectionCrew)
+    (:foreign-key :waste-collection-route-scheduling/routeId))
+
+  (relation :waste-collection-route-scheduling/routeContainsStop
+    (:from :waste-collection-route-scheduling/CollectionRoute)
+    (:to :waste-collection-route-scheduling/CollectionStop)
+    (:foreign-key :waste-collection-route-scheduling/routeId))
+
+  (relation :waste-collection-route-scheduling/governorOverseesRoute
+    (:from :waste-collection-route-scheduling/WasteCollectionGovernor)
+    (:to :waste-collection-route-scheduling/CollectionRoute)
+    (:foreign-key :waste-collection-route-scheduling/governorId))
+
+  (relation :waste-collection-route-scheduling/advisorRecommendsRoute
+    (:from :waste-collection-route-scheduling/CollectionAdvisor)
+    (:to :waste-collection-route-scheduling/CollectionRoute)
+    (:foreign-key :waste-collection-route-scheduling/advisorId))
+
+  (relation :waste-collection-route-scheduling/auditEntryRecordsGovernorAction
+    (:from :waste-collection-route-scheduling/AuditLedgerEntry)
+    (:to :waste-collection-route-scheduling/WasteCollectionGovernor)
+    (:foreign-key :waste-collection-route-scheduling/entryId))
+
+  (action :waste-collection-route-scheduling/approve-collection-route
+    (:target :waste-collection-route-scheduling/CollectionRoute)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approve a scheduled collection route after governor review, transitioning it to active status."))
+
+  (action :waste-collection-route-scheduling/assign-crew-to-route
+    (:target :waste-collection-route-scheduling/CollectionRoute)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assign a collection crew to a specific route for a given service day."))
+
+  (action :waste-collection-route-scheduling/escalate-route-exception
+    (:target :waste-collection-route-scheduling/CollectionRoute)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Escalate a route exception (delay, hazard, equipment failure) to human operator review."))
+
+  (action :waste-collection-route-scheduling/update-crew-certification
+    (:target :waste-collection-route-scheduling/CollectionCrew)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Update the certification level of a collection crew following inspection or training completion."))
+
+  (action :waste-collection-route-scheduling/record-audit-entry
+    (:target :waste-collection-route-scheduling/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append an immutable audit ledger entry recording a governance or operational event."))
+
+  (action :waste-collection-route-scheduling/generate-advisor-recommendation
+    (:target :waste-collection-route-scheduling/CollectionAdvisor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Trigger the advisor to produce route optimization and crew assignment recommendations."))
+
+)
