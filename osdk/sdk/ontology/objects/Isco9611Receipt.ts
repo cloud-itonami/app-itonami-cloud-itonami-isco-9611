@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CollectionCrew } from './CollectionCrew.js';
-import type { CollectionStop } from './CollectionStop.js';
-import type { WasteCollectionGovernor } from './WasteCollectionGovernor.js';
-import type { CollectionAdvisor } from './CollectionAdvisor.js';
+import type { Isco9611SchemeEntry } from './Isco9611SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,44 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CollectionRoute {
+export namespace Isco9611Receipt {
   export type PropertyKeys =
-    | 'advisorId'
-    | 'coverageArea'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'estimatedDurationMinutes'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorId'
-    | 'isRecyclingRoute'
-    | 'routeCode'
-    | 'routeId'
-    | 'serviceDay'
-    | 'totalStops'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly assignedRoutes: CollectionCrew.ObjectSet;
-    readonly governingGovernor: $SingleLinkAccessor<WasteCollectionGovernor>;
-    readonly recommendingAdvisor: $SingleLinkAccessor<CollectionAdvisor>;
-    readonly routeStops: CollectionStop.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco9611SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdvisorId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly advisorId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CoverageArea'
-     */
-    readonly coverageArea: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -71,12 +58,6 @@ export namespace CollectionRoute {
     /**
      *   property status: active
      *
-     *   display name: 'EstimatedDurationMinutes'
-     */
-    readonly estimatedDurationMinutes: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -89,39 +70,39 @@ export namespace CollectionRoute {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governorId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsRecyclingRoute'
+     *   display name: 'ReceiptId'
      */
-    readonly isRecyclingRoute: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RouteCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly routeCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RouteId'
+     *   display name: 'RootCid'
      */
-    readonly routeId: $PropType['string'];
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ServiceDay'
+     *   display name: 'SchemeEntryId'
      */
-    readonly serviceDay: $PropType['timestamp'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalStops'
+     *   display name: 'StorageBackend'
      */
-    readonly totalStops: $PropType['integer'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -134,38 +115,44 @@ export namespace CollectionRoute {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CollectionRoute, CollectionRoute.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco9611Receipt, Isco9611Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CollectionRoute.Props = keyof CollectionRoute.Props,
-  > = $Osdk.Instance<CollectionRoute, OPTIONS, K>;
+    K extends keyof Isco9611Receipt.Props = keyof Isco9611Receipt.Props,
+  > = $Osdk.Instance<Isco9611Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CollectionRoute.Props = keyof CollectionRoute.Props,
+    K extends keyof Isco9611Receipt.Props = keyof Isco9611Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CollectionRoute extends $ObjectTypeDefinition {
+export interface Isco9611Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CollectionRoute';
-  primaryKeyApiName: 'routeId';
+  apiName: 'Isco9611Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CollectionRoute.ObjectSet;
-    props: CollectionRoute.Props;
-    linksType: CollectionRoute.Links;
-    strictProps: CollectionRoute.StrictProps;
-    requiredProps: 'routeId';
-    apiName: 'CollectionRoute';
-    description: 'A scheduled garbage or recycling collection route assigned to a crew for a given service day.';
-    displayName: 'Collection Route';
+    objectSet: Isco9611Receipt.ObjectSet;
+    props: Isco9611Receipt.Props;
+    linksType: Isco9611Receipt.Links;
+    strictProps: Isco9611Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco9611Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-9611.';
+    displayName: 'ISCO-9611 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -173,33 +160,24 @@ export interface CollectionRoute extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedRoutes: $ObjectMetadata.Link<CollectionCrew, true>;
-      governingGovernor: $ObjectMetadata.Link<WasteCollectionGovernor, false>;
-      recommendingAdvisor: $ObjectMetadata.Link<CollectionAdvisor, false>;
-      routeStops: $ObjectMetadata.Link<CollectionStop, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco9611SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'routeId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AdvisorId'
+       *   display name: 'CanonicalTargetId'
        */
-      advisorId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CoverageArea'
-       */
-      coverageArea: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,12 +193,6 @@ export interface CollectionRoute extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EstimatedDurationMinutes'
-       */
-      estimatedDurationMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -233,39 +205,39 @@ export interface CollectionRoute extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorId'
+       *   display name: 'OntologyVerificationState'
        */
-      governorId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsRecyclingRoute'
+       *   display name: 'ReceiptId'
        */
-      isRecyclingRoute: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RouteCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      routeCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RouteId'
+       *   display name: 'RootCid'
        */
-      routeId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ServiceDay'
+       *   display name: 'SchemeEntryId'
        */
-      serviceDay: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalStops'
+       *   display name: 'StorageBackend'
        */
-      totalStops: $PropertyDef<'integer', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -278,22 +250,28 @@ export interface CollectionRoute extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.CollectionRoute';
+    rid: 'ri.Isco9611Receipt';
     status: 'ACTIVE';
-    titleProperty: 'routeId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CollectionRoute = {
+export const Isco9611Receipt = {
   type: 'object',
-  apiName: 'CollectionRoute',
+  apiName: 'Isco9611Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'routeId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CollectionRoute',
+    rid: 'ri.Isco9611Receipt',
   },
-} satisfies CollectionRoute & { internalDoNotUseMetadata: { rid: string } } as CollectionRoute;
+} satisfies Isco9611Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco9611Receipt;
