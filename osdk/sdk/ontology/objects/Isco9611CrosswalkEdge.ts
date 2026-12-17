@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CollectionRoute } from './CollectionRoute.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Isco9611ConceptNode } from './Isco9611ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace WasteCollectionGovernor {
+export namespace Isco9611CrosswalkEdge {
   export type PropertyKeys =
-    | 'approvalThreshold'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entryId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorId'
-    | 'governorPolicy'
-    | 'isEscalationEnabled'
-    | 'lastPolicyUpdate'
-    | 'maxConcurrentRoutes'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governedRoutes: CollectionRoute.ObjectSet;
-    readonly recordedByGovernor: $SingleLinkAccessor<AuditLedgerEntry>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco9611ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApprovalThreshold'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly approvalThreshold: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,15 +58,15 @@ export namespace WasteCollectionGovernor {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntryId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entryId: $PropType['string'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -77,33 +82,33 @@ export namespace WasteCollectionGovernor {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorId'
+     *   display name: 'MappingRelation'
      */
-    readonly governorId: $PropType['string'];
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GovernorPolicy'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governorPolicy: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsEscalationEnabled'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly isEscalationEnabled: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastPolicyUpdate'
+     *   display name: 'TargetConceptCode'
      */
-    readonly lastPolicyUpdate: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaxConcurrentRoutes'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly maxConcurrentRoutes: $PropType['integer'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace WasteCollectionGovernor {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<WasteCollectionGovernor, WasteCollectionGovernor.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco9611CrosswalkEdge, Isco9611CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WasteCollectionGovernor.Props = keyof WasteCollectionGovernor.Props,
-  > = $Osdk.Instance<WasteCollectionGovernor, OPTIONS, K>;
+    K extends keyof Isco9611CrosswalkEdge.Props = keyof Isco9611CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco9611CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WasteCollectionGovernor.Props = keyof WasteCollectionGovernor.Props,
+    K extends keyof Isco9611CrosswalkEdge.Props = keyof Isco9611CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface WasteCollectionGovernor extends $ObjectTypeDefinition {
+export interface Isco9611CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'WasteCollectionGovernor';
-  primaryKeyApiName: 'governorId';
+  apiName: 'Isco9611CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: WasteCollectionGovernor.ObjectSet;
-    props: WasteCollectionGovernor.Props;
-    linksType: WasteCollectionGovernor.Links;
-    strictProps: WasteCollectionGovernor.StrictProps;
-    requiredProps: 'governorId';
-    apiName: 'WasteCollectionGovernor';
-    description: 'The governor entity that gates decisions made by the waste collection actor, enforcing policy and approval workflows.';
-    displayName: 'Waste Collection Governor';
+    objectSet: Isco9611CrosswalkEdge.ObjectSet;
+    props: Isco9611CrosswalkEdge.Props;
+    linksType: Isco9611CrosswalkEdge.Links;
+    strictProps: Isco9611CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco9611CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-9611 concepts to external registries.';
+    displayName: 'ISCO-9611 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,30 @@ export interface WasteCollectionGovernor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governedRoutes: $ObjectMetadata.Link<CollectionRoute, true>;
-      recordedByGovernor: $ObjectMetadata.Link<AuditLedgerEntry, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco9611ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'governorId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ApprovalThreshold'
+       *   display name: 'CanonicalTargetId'
        */
-      approvalThreshold: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,15 +193,15 @@ export interface WasteCollectionGovernor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntryId'
+       *   display name: 'EgressPermitted'
        */
-      entryId: $PropertyDef<'string', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +217,33 @@ export interface WasteCollectionGovernor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorId'
+       *   display name: 'MappingRelation'
        */
-      governorId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GovernorPolicy'
+       *   display name: 'OntologyVerificationState'
        */
-      governorPolicy: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsEscalationEnabled'
+       *   display name: 'RepositoryAnchorId'
        */
-      isEscalationEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastPolicyUpdate'
+       *   display name: 'TargetConceptCode'
        */
-      lastPolicyUpdate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaxConcurrentRoutes'
+       *   display name: 'TargetSchemeCode'
        */
-      maxConcurrentRoutes: $PropertyDef<'integer', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface WasteCollectionGovernor extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.WasteCollectionGovernor';
+    rid: 'ri.Isco9611CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'governorId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const WasteCollectionGovernor = {
+export const Isco9611CrosswalkEdge = {
   type: 'object',
-  apiName: 'WasteCollectionGovernor',
+  apiName: 'Isco9611CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'governorId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.WasteCollectionGovernor',
+    rid: 'ri.Isco9611CrosswalkEdge',
   },
-} satisfies WasteCollectionGovernor & { internalDoNotUseMetadata: { rid: string } } as WasteCollectionGovernor;
+} satisfies Isco9611CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco9611CrosswalkEdge;
